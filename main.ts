@@ -625,16 +625,16 @@ function drawMap(cv: Canvas, x: number, y: number, w: number, h: number): void {
 }
 
 function drawDateCheck(cv: Canvas, x: number, y: number, w: number): void {
-  cv.rect(x, y, w, 156, LIGHT);
+  cv.rect(x, y, w, 168, LIGHT);
   cv.rect(x, y, w, 3, RED);
   cv.textB("NOT TODAY - LEFT OUT", x + 10, y + 10, 2, RED);
   cv.text("Big stories from other days:", x + 10, y + 28, 2, INK);
-  let cy = y + 48;
+  let cy = y + 44;
   for (const [d, what] of DATE_CHECK) {
     cv.textB(d, x + 10, cy, 2, BLUE);
     const lns = wrap(what, 20);
-    lns.slice(0, 2).forEach((ln, k) => cv.text(ln, x + 124, cy + k * 13, 2, INK));
-    cy += 26;
+    lns.slice(0, 2).forEach((ln, k) => cv.text(ln, x + 124, cy + k * 15, 2, INK));
+    cy += 30;
   }
 }
 
@@ -661,7 +661,7 @@ function main(): void {
   cv.textB("THE WORLD AT A GLANCE", rightX, by, 2, INK);
   cv.text("Pins match the numbered stories.", rightX, by + 18, 2, GREY);
   drawMap(cv, rightX, by + 38, rightW, 110);
-  drawDateCheck(cv, rightX, by + 156, rightW);
+  drawDateCheck(cv, rightX, by + 148, rightW);
 
   // Footer.
   cv.textCenter("EVERY STORY NAMES ITS SOURCE - ALL FACTS CHECKED AGAINST LIVE REPORTS, 4 DEC 2026",
